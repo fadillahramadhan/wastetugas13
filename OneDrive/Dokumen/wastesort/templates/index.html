@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold">Klasifikasi Jenis Sampah</h1>
+      <p class="text-muted">
+        Unggah foto sampah, dan model MobileNetV2 (transfer learning) akan mengenali
+        jenisnya: <strong>cardboard, glass, metal, paper, plastic,</strong> atau <strong>trash</strong>.
+      </p>
+      {% if not model_ready %}
+        <div class="alert alert-danger">
+          Model belum ditemukan. Jalankan <code>train_model.py</code> untuk melatih model
+          sebelum menggunakan aplikasi ini.
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="file" class="form-label fw-semibold">Pilih gambar sampah</label>
+            <input class="form-control" type="file" id="file" name="file" accept="image/*" required>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success btn-lg" {% if not model_ready %}disabled{% endif %}>
+              <i class="bi bi-search"></i> Klasifikasi Sekarang
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="row mt-4 g-3 text-center">
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Cardboard</span></div>
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Glass</span></div>
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Metal</span></div>
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Paper</span></div>
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Plastic</span></div>
+      <div class="col-4"><span class="badge bg-secondary w-100 py-2">Trash</span></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

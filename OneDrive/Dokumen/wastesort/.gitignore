@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+dataset/
+static/uploads/*.jpg
+static/uploads/*.jpeg
+static/uploads/*.png
+static/uploads/*.webp
+.DS_Store
+model/mobilenet_waste_stage1.h5
+model/mobilenet_waste_final.h5
+# model/mobilenet_waste.h5 dan model/class_indices.json TIDAK di-ignore - dibutuhkan untuk deployment
